@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#07070a" />
+  <title>Yeni Yıl</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      height: 100%;
+      background: #07070a;
+      color: #f2eef5;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      overflow: hidden;
+      touch-action: manipulation;
+    }
+
+    .bg {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 50% 35%, rgba(255, 45, 85, 0.14), transparent 65%);
+      pointer-events: none;
+      animation: breathe 4s ease-in-out infinite;
+    }
+
+    @keyframes breathe {
+      0%, 100% { opacity: 0.7; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.08); }
+    }
+
+    .screen {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+      z-index: 2;
+    }
+
+    .hidden {
+      opacity: 0;
+      transform: scale(0.96);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      font-size: 0.7rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #ff2d55;
+      margin-bottom: 1.25rem;
+    }
+
+    h1 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: clamp(2rem, 9vw, 3.2rem);
+      font-weight: 400;
+      line-height: 1.2;
+      margin-bottom: 1.25rem;
+    }
+
+    h1 em { color: #ff2d55; font-style: italic; }
+
+    .sub {
+      font-size: 1rem;
+      color: #a09aa8;
+      line-height: 1.6;
+      max-width: 340px;
+      margin-bottom: 1.75rem;
+    }
+
+    .gift {
+      font-size: 5rem;
+      line-height: 1;
+      cursor: pointer;
+      animation: bounce 1.5s infinite;
+      user-select: none;
+      filter: drop-shadow(0 0 25px rgba(255,45,85,0.45));
+      transition: filter 0.3s, opacity 0.3s;
+    }
+
+    .gift.locked {
+      filter: grayscale(1) opacity(0.45);
+      animation: none;
+      cursor: not-allowed;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(-3deg); }
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.04);
+      color: #fff;
+      font-size: 1rem;
+      padding: 0.95rem 1.9rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      min-height: 48px;
+      min-width: 160px;
+      margin-top: 1.5rem;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+      background: rgba(255,45,85,0.12);
+      border-color: #ff2d55;
+    }
+
+    .btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .timer {
+      font-family: 'Courier New', monospace;
+      font-size: 1.05rem;
+      letter-spacing: 2px;
+      color: #ffb3c6;
+      margin-top: 1rem;
+    }
+
+    .heart-grid {
+      display: grid;
+      grid-template-columns: repeat(11, 1fr);
+      gap: 2px;
+      max-width: 300px;
+      margin: 0 auto 1.5rem;
+    }
+
+    .cell {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      height: 24px;
+      line-height: 1;
+      opacity: 0;
+      transform: scale(0);
+      animation: pop 0.5s ease forwards;
+    }
+
+    @keyframes pop {
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .final h2 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: clamp(1.9rem, 8vw, 3rem);
+      font-weight: 400;
+      line-height: 1.25;
+      max-width: 360px;
+    }
+
+    .final h2 em { color: #ff2d55; font-style: italic; }
+
+    .final p {
+      margin-top: 1.25rem;
+      font-size: 1rem;
+      color: #a09aa8;
+      line-height: 1.6;
+      max-width: 320px;
+    }
+
+    .heart {
+      display: inline-block;
+      margin-top: 1.25rem;
+      font-size: 1.6rem;
+      animation: beat 1.1s infinite;
+    }
+
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      15% { transform: scale(1.25); }
+      30% { transform: scale(1); }
+      45% { transform: scale(1.2); }
+    }
+
+    .confetti {
+      position: fixed;
+      width: 8px;
+      height: 14px;
+      top: -20px;
+      z-index: 1;
+      pointer-events: none;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to { transform: translateY(110vh) rotate(720deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg"></div>
+
+  <div class="screen" id="s1">
+    <div class="eyebrow">yeni yıl</div>
+    <h1>Sana bir <em>sürprizim</em> var.</h1>
+    <p class="sub">Ama önce saat 00:00 olmalı. O zamana kadar sabret :)</p>
+    <div class="gift locked" id="gift">🎁</div>
+    <button class="btn" id="openBtn" disabled>Aç</button>
+    <div class="timer" id="timer"></div>
+  </div>
+
+  <div class="screen hidden final" id="s2">
+    <div class="eyebrow">yeni yıl</div>
+    <div class="heart-grid" id="heartGrid"></div>
+    <h2>Yeni yılın <em>kutlu olsun.</em></h2>
+    <p>Seninle her yıl daha güzel. İyi ki varsın.</p>
+    <div class="heart">❤</div>
+  </div>
+
+  <script>
+    const s1 = document.getElementById('s1');
+    const s2 = document.getElementById('s2');
+    const gift = document.getElementById('gift');
+    const openBtn = document.getElementById('openBtn');
+    const timerEl = document.getElementById('timer');
+    const heartGrid = document.getElementById('heartGrid');
+
+    const flowerEmojis = ['🌹','🌷','🌺','🌻','💐','🌸','💖','💗','❤️','✨','⭐','💫'];
+
+    const heartMask = [
+      [0,1,1,0,0,0,1,1,0],
+      [1,1,1,1,0,1,1,1,1],
+      [1,1,1,1,1,1,1,1,1],
+      [1,1,1,1,1,1,1,1,1],
+      [0,1,1,1,1,1,1,1,0],
+      [0,0,1,1,1,1,1,0,0],
+      [0,0,0,1,1,1,0,0,0],
+      [0,0,0,0,1,0,0,0,0]
+    ];
+
+    let unlocked = false;
+
+    function isNewYear() {
+      const now = new Date();
+      return now.getMonth() === 0 && now.getDate() === 1;
+    }
+
+    function unlock() {
+      unlocked = true;
+      gift.classList.remove('locked');
+      openBtn.disabled = false;
+      timerEl.textContent = '';
+    }
+
+    function tick() {
+      const now = new Date();
+
+      if (isNewYear()) {
+        unlock();
+        return;
+      }
+
+      const target = new Date(now.getFullYear() + 1, 0, 1, 0, 0, 0);
+      const diff = target - now;
+
+      if (diff <= 0) {
+        unlock();
+        return;
+      }
+
+      const h = String(Math.floor(diff / 3600000)).padStart(2, '0');
+      const m = String(Math.floor(diff % 3600000 / 60000)).padStart(2, '0');
+      const s = String(Math.floor(diff % 60000 / 1000)).padStart(2, '0');
+
+      timerEl.textContent = `00:00'a ${h}:${m}:${s}`;
+      setTimeout(tick, 1000);
+    }
+    tick();
+
+    function buildHeart() {
+      heartGrid.innerHTML = '';
+      heartGrid.style.gridTemplateColumns = `repeat(${heartMask[0].length}, 1fr)`;
+      let idx = 0;
+      heartMask.forEach((row) => {
+        row.forEach((cell) => {
+          const el = document.createElement('div');
+          el.className = 'cell';
+          if (cell) {
+            el.textContent = flowerEmojis[Math.floor(Math.random() * flowerEmojis.length)];
+            el.style.animationDelay = (idx * 0.025) + 's';
+          }
+          heartGrid.appendChild(el);
+          idx++;
+        });
+      });
+    }
+
+    function confetti() {
+      const cols = ['#ff2d55','#ffd166','#06d6a0','#4cc9f0','#ffffff'];
+      for (let i = 0; i < 50; i++) {
+        const c = document.createElement('div');
+        c.className = 'confetti';
+        c.style.left = Math.random() * 100 + 'vw';
+        c.style.background = cols[Math.floor(Math.random() * cols.length)];
+        c.style.animationDuration = (Math.random() * 2 + 2) + 's';
+        c.style.animationDelay = (Math.random() * 1.5) + 's';
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 6000);
+      }
+    }
+
+    function openGift() {
+      if (!unlocked) return;
+      s1.classList.add('hidden');
+      setTimeout(() => {
+        s2.classList.remove('hidden');
+        buildHeart();
+        confetti();
+      }, 450);
+    }
+
+    gift.addEventListener('click', openGift);
+    openBtn.addEventListener('click', openGift);
+  </script>
+</body>
+</html>
